@@ -9,13 +9,13 @@ tags:
 authors:
   - name: Andrew F. Magee
     orcid: 0000-0002-7403-5455
-    affiliation: 1
+    affiliation: "1, 2, 3"
   - name: Samuel P. C. Brand
     orcid: 0000-0003-0645-5367
     affiliation: 1
   - name: Sam Abbott
     orcid: 0000-0001-8057-8037
-    affiliation: "1, 2"
+    affiliation: "1, 4"
   - name: Scott W. Olesen
     orcid: 0000-0001-5400-4945
     affiliation: 1
@@ -23,8 +23,12 @@ authors:
 affiliations:
   - name: Center for Forecasting and Outbreak Analytics, Centers for Disease Control and Prevention, United States[^1]
     index: 1
-  - name: Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene and Tropical Medicine
+  - name: IceLab and Department of Molecular Biology, Umeå University, Sweden
     index: 2
+  - name: Science for Life (SciLifeLab), Umeå University, Sweden
+    index: 3
+  - name: Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene and Tropical Medicine
+    index: 4
 bibliography: paper.bib
 date: 12 Mar 2026
 ---
