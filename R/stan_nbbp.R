@@ -68,7 +68,6 @@
 #' \dontrun{
 #' data(borealpox)
 #' fit <- fit_nbbp_homogenous_bayes(borealpox)
-#' rstan::check_hmc_diagnostics(fit)
 #' fit
 #' }
 #'
