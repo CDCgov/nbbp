@@ -516,7 +516,7 @@ fit_nbbp_homogenous_ml <- function(
         r - unname(stats::quantile(r - boot["r_eff", ], q_low)),
         k - unname(stats::quantile(k - boot["concentration", ], q_high)),
         k - unname(stats::quantile(k - boot["concentration", ], q_low))
-      ),
+      )
     ),
     2,
     2,
