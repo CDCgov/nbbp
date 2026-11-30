@@ -25,6 +25,6 @@ on Pr(0 offspring | R, k) and Pr(chain size | R, k).
 }
 \examples{
 data(prior_predictive)
-hist(log10(prior_predictive$chain_size))
+hist(log(prior_predictive$chain_size))
 }
 \keyword{datasets}

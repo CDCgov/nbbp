@@ -60,9 +60,7 @@ R > 1 case when conditioning on extinction.
 }
 \examples{
 dnbbp(1:5, r = 0.5, k = 0.25)
-pnbbp(10, r = 0.5, k = 0.25)
+pnbbp(3, r = 0.75, k = 0.5)
 rnbbp(10, r = 0.5, k = 0.25)
-rnbbp(10, r = 1.5, k = 0.25)
-rnbbp(10, r = 1.5, k = 0.25, condition_on_extinction = TRUE)
 
 }

@@ -29,7 +29,5 @@ is 1).
 }
 \examples{
 nbbp_ep(r = 0.8, k = 0.5)
-nbbp_ep(r = 1.5, k = 0.1)
-nbbp_ep(r = 1.5, k = 10)
 
 }

@@ -51,8 +51,8 @@ Computes NBBP likelihood surface for given data at given grid
 data(borealpox)
 compute_likelihood_surface(
   borealpox,
-  r_grid = c(0.1, 0.5, 0.9),
-  k_grid = c(0.1, 1, 10)
+  r_grid = seq(0.01, 1.5, length.out = 10),
+  k_grid = exp(seq(log(0.01), log(1000), length.out = 10))
 )
 
 }

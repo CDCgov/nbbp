@@ -4,15 +4,16 @@
 \name{nbbp-package}
 \alias{nbbp}
 \alias{nbbp-package}
-\title{nbbp: Stuttering chains simulations}
+\title{nbbp: Outbreak size inference and simulations}
 \description{
-Inference and simulation for stuttering chains under a negative binomial branching process.
+Inference and simulation for outbreak sizes under a negative binomial branching process.
 }
 \author{
 \strong{Maintainer}: Andrew Magee \email{rzg0@cdc.gov}
 
 Authors:
 \itemize{
+  \item Andrew Magee \email{rzg0@cdc.gov}
   \item Scott Olesen \email{ulp7@cdc.gov}
 }
 
