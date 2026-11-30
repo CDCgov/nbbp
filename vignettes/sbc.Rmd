@@ -86,7 +86,7 @@ sbc_ests |>
   ggplot(aes(
     x = r_true, y = r_point,
     ymin = r_low, ymax = r_high,
-    col = covered,
+    col = covered
   )) +
   facet_wrap(~observations) +
   theme_minimal() +
@@ -116,7 +116,7 @@ sbc_ests |>
   ggplot(aes(
     x = k_true, y = k_point,
     ymin = k_low, ymax = k_high,
-    col = covered,
+    col = covered
   )) +
   facet_wrap(~observations) +
   theme_minimal() +
