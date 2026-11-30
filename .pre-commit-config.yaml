@@ -10,9 +10,14 @@ repos:
       - id: trailing-whitespace
         exclude: renv/activate.R
   - repo: https://github.com/posit-dev/air-pre-commit
-    rev: 0.9.0
+    rev: 0.13.0
     hooks:
       - id: air-format
+  - repo: https://github.com/etiennebacher/jarl-pre-commit
+    rev: 1.0.0
+    hooks:
+      - id: jarl-check
+        args: ["--fix", "--allow-dirty"]
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
     hooks:

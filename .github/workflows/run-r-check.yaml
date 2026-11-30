@@ -9,13 +9,27 @@ jobs:
   check-r-package:
     runs-on: ubuntu-latest
 
+    strategy:
+      # if one version fails, try the others too
+      fail-fast: false
+      matrix:
+        r-version:
+          - "4.1" # minimum version, in DESCRIPTION
+          - oldrel-1 # previous R release
+          - release # latest R release
+          - devel # development R version
+
+    permissions:
+      contents: read
+
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: r-lib/actions/setup-r@v2
         with:
-          r-version: 4.2
+          r-version: 4.4.0
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
+          use-public-rspm: true
           extra-packages: any::rcmdcheck
           needs: check
       - uses: r-lib/actions/check-r-package@v2
