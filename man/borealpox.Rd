@@ -20,10 +20,11 @@ observed cases, all of which have been singletons (i.e., no epidemiologic links 
 borealpox cases have ever been identified).
 }
 \examples{
-\dontrun{
 data(borealpox)
-model <- compile_nbbp_homogenous()
-fit_nbbp_homogenous_bayes(borealpox, model)
+table(borealpox)
+
+\dontrun{
+fit_nbbp_homogenous_bayes(borealpox)
 }
 }
 \references{

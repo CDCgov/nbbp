@@ -32,10 +32,8 @@ Point (posterior median, maximum likelihood) and interval (95\% credible interva
 95\% confidence interval) estimates from both Bayesian and maximum likelihood analyses.
 }
 \examples{
-\dontrun{
-data(sbc_quants)
+data(sim_based_testing)
 plot(sim_based_testing$r_true, sim_based_testing$r_point)
 abline(a = 0, b = 1)
-}
 }
 \keyword{datasets}

@@ -28,3 +28,9 @@ probability-size parameterization of the Negative Binomial.
 Supply either prob and size to get mu (mean) and size (concentration), or
 mu and size to get prob and size.
 }
+\examples{
+sp <- nb_param_convert(size = 0.5, mu = 0.8)
+sp
+nb_param_convert(size = sp["size"], prob = sp["prob"])
+
+}

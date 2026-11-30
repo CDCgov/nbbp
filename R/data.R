@@ -20,10 +20,11 @@
 #' @source https://doi.org/10.1093/cid/ciaf497
 #'
 #' @examples
-#' \dontrun{
 #' data(borealpox)
-#' model <- compile_nbbp_homogenous()
-#' fit_nbbp_homogenous_bayes(borealpox, model)
+#' table(borealpox)
+#'
+#' \dontrun{
+#' fit_nbbp_homogenous_bayes(borealpox)
 #' }
 "borealpox"
 
@@ -45,23 +46,20 @@
 #' @source https://doi.org/10.1016/j.jtbi.2011.10.039
 #'
 #' @examples
-#' \dontrun{
 #' data(pneumonic_plague)
+#' table(pneumonic_plague)
 #'
-#' # Fit with censoring
-#' model <- compile_nbbp_homogenous()
+#' \dontrun{
 #' fit_nbbp_homogenous_bayes(
 #'   pneumonic_plague,
-#'   model,
 #'   condition_geq = rep(2, 19),
-#'   censor_geq = c(rep(NA, 3), 5009, rep(NA, 15))
+#'   censor_geq = ifelse(pneumonic_plague == 5009, 5009, NA)
 #' )
 #'
-#' # Fit with re-coding
-#' pneumonic_plague[pneumonic_plague == 5009] <- Inf
+#' recoded <- pneumonic_plague
+#' recoded[recoded == 5009] <- Inf
 #' fit_nbbp_homogenous_bayes(
-#'   pneumonic_plague,
-#'   model,
+#'   recoded,
 #'   condition_geq = rep(2, 19)
 #' )
 #' }
@@ -91,20 +89,13 @@
 #' @source Data retrieved from https://doi.org/10.1371/journal.ppat.1004452
 #'
 #' @examples
-#' \dontrun{
 #' data(measles_us_97)
 #' data(measles_canada_98)
+#' table(measles_us_97)
+#' table(measles_canada_98)
 #'
-#' model <- compile_nbbp_homogenous()
-#' fit_nbbp_homogenous_bayes(
-#'   measles_us_97,
-#'   model
-#' )
-#'
-#' fit_nbbp_homogenous_bayes(
-#'   measles_canada_98,
-#'   model
-#' )
+#' \dontrun{
+#' fit_nbbp_homogenous_bayes(measles_us_97)
 #' }
 "measles_us_97"
 
@@ -135,20 +126,13 @@
 #' @source Data retrieved from https://doi.org/10.1371/journal.ppat.1004452
 #'
 #' @examples
-#' \dontrun{
 #' data(mers_pre_june)
 #' data(mers_post_june)
+#' table(mers_pre_june)
+#' table(mers_post_june)
 #'
-#' model <- compile_nbbp_homogenous()
-#' fit_nbbp_homogenous_bayes(
-#'   mers_pre_june,
-#'   model
-#' )
-#'
-#' fit_nbbp_homogenous_bayes(
-#'   mers_post_june,
-#'   model
-#' )
+#' \dontrun{
+#' fit_nbbp_homogenous_bayes(mers_pre_june)
 #' }
 "mers_pre_june"
 
@@ -177,10 +161,8 @@
 #' @source Generated in R using nbbp.
 #'
 #' @examples
-#' \dontrun{
 #' data(prior_predictive)
-#' hist(prior_predictive$chain_size)
-#' }
+#' hist(log(prior_predictive$chain_size))
 "prior_predictive"
 
 #' High-level validation results
@@ -194,7 +176,7 @@
 #' \describe{
 #'   \item{quantile}{The quantile for which the CI was computed.}
 #'   \item{r_covered}{The proportion of true values of R covered at the quantile.}
-#'   \item{r_covered}{The proportion of true values of k covered at the quantile.}
+#'   \item{k_covered}{The proportion of true values of k covered at the quantile.}
 #' }
 #' @keywords datasets
 #' @source Generated in R using nbbp.
@@ -208,11 +190,9 @@
 #' are included in those used to compute coverage.
 #'
 #' @examples
-#' \dontrun{
 #' data(sbc_quants)
 #' plot(sbc_quants$quantile, sbc_quants$r_covered)
 #' abline(a = 0, b = 1)
-#' }
 "sbc_quants"
 
 #' Ancillary results from high-level validation
@@ -222,7 +202,7 @@
 #'
 #' @docType data
 #' @usage
-#' data(sbc_quants)
+#' data(sbc_ests)
 #' @format data.frame where each row summarizes posterior estimates and MCMC quality for an analysis
 #' of a simulated dataset. All 1,000 analyses are included, regardless of convergence.
 #' \describe{
@@ -244,11 +224,9 @@
 #' @source Generated in R using nbbp.
 #'
 #' @examples
-#' \dontrun{
-#' data(sbc_quants)
+#' data(sbc_ests)
 #' plot(sbc_ests$r_true, sbc_ests$r_point)
 #' abline(a = 0, b = 1)
-#' }
 "sbc_ests"
 
 #' High-level performance results in simulations
@@ -278,9 +256,7 @@
 #' @source Generated in R using nbbp.
 #'
 #' @examples
-#' \dontrun{
-#' data(sbc_quants)
+#' data(sim_based_testing)
 #' plot(sim_based_testing$r_true, sim_based_testing$r_point)
 #' abline(a = 0, b = 1)
-#' }
 "sim_based_testing"

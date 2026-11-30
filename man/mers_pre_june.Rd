@@ -24,20 +24,13 @@ occurring before August 8, 2013. The dataset is divided into cases occurring bef
 and cases occurring after. The data originate from Cauchemez et al. (2014).
 }
 \examples{
-\dontrun{
 data(mers_pre_june)
 data(mers_post_june)
+table(mers_pre_june)
+table(mers_post_june)
 
-model <- compile_nbbp_homogenous()
-fit_nbbp_homogenous_bayes(
-  mers_pre_june,
-  model
-)
-
-fit_nbbp_homogenous_bayes(
-  mers_post_june,
-  model
-)
+\dontrun{
+fit_nbbp_homogenous_bayes(mers_pre_june)
 }
 }
 \references{

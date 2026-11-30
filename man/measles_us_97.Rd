@@ -24,20 +24,13 @@ Canada from 1998-2001. The US data originate from Gay et al. (2004), the Canada 
 et al. (2004).
 }
 \examples{
-\dontrun{
 data(measles_us_97)
 data(measles_canada_98)
+table(measles_us_97)
+table(measles_canada_98)
 
-model <- compile_nbbp_homogenous()
-fit_nbbp_homogenous_bayes(
-  measles_us_97,
-  model
-)
-
-fit_nbbp_homogenous_bayes(
-  measles_canada_98,
-  model
-)
+\dontrun{
+fit_nbbp_homogenous_bayes(measles_us_97)
 }
 }
 \references{

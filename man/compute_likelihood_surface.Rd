@@ -47,3 +47,12 @@ a long-form tibble of R, k, log-likelihood
 \description{
 Computes NBBP likelihood surface for given data at given grid
 }
+\examples{
+data(borealpox)
+compute_likelihood_surface(
+  borealpox,
+  r_grid = c(0.1, 0.5, 0.9),
+  k_grid = c(0.1, 1, 10)
+)
+
+}

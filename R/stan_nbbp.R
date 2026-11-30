@@ -63,6 +63,15 @@
 #' @param ... further values past to rstan::sampling.
 #'
 #' @return an rstan stan_fit object
+#'
+#' @examples
+#' \dontrun{
+#' data(borealpox)
+#' fit <- fit_nbbp_homogenous_bayes(borealpox)
+#' rstan::check_hmc_diagnostics(fit)
+#' fit
+#' }
+#'
 #' @export
 fit_nbbp_homogenous_bayes <- function(
   all_outbreaks,
@@ -908,6 +917,15 @@ fit_nbbp_homogenous_ml <- function(
 #' @param partial_size_max_error optional dynamic probability threshold alternative to
 #' `partial_size_max``, see details in \link[nbbp]{fit_nbbp_homogenous_bayes}.
 #' @return a long-form tibble of R, k, log-likelihood
+#'
+#' @examples
+#' data(borealpox)
+#' compute_likelihood_surface(
+#'   borealpox,
+#'   r_grid = seq(0.01, 1.5, length.out = 10),
+#'   k_grid = exp(seq(log(0.01), log(1000), length.out = 10))
+#' )
+#'
 #' @export
 compute_likelihood_surface <- function(
   all_outbreaks,

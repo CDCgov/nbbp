@@ -9,7 +9,7 @@ data.frame with nominal quantiles and observed coverage.
 \describe{
 \item{quantile}{The quantile for which the CI was computed.}
 \item{r_covered}{The proportion of true values of R covered at the quantile.}
-\item{r_covered}{The proportion of true values of k covered at the quantile.}
+\item{k_covered}{The proportion of true values of k covered at the quantile.}
 }
 }
 \source{
@@ -32,10 +32,8 @@ Only analyses meeting convergence standards (min(n_eff) > 1000, max(Rhat) < 1.00
 are included in those used to compute coverage.
 }
 \examples{
-\dontrun{
 data(sbc_quants)
 plot(sbc_quants$quantile, sbc_quants$r_covered)
 abline(a = 0, b = 1)
-}
 }
 \keyword{datasets}

@@ -24,9 +24,7 @@ Samples from the default joint prior on R and k, as well as the prior predictive
 on Pr(0 offspring | R, k) and Pr(chain size | R, k).
 }
 \examples{
-\dontrun{
 data(prior_predictive)
-hist(prior_predictive$chain_size)
-}
+hist(log10(prior_predictive$chain_size))
 }
 \keyword{datasets}

@@ -19,3 +19,7 @@ chain size, i.e. on extinction) mean and variance of the final size.
 Uses equations for mean and variance of chain size from
 Waxman and Nouvellet(https://doi.org/10.1016/j.jtbi.2019.01.033)
 }
+\examples{
+nbbp_stats(r = 0.5, k = 0.25)
+
+}
