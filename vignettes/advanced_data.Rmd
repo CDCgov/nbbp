@@ -101,7 +101,7 @@ fit_cen <- fit_nbbp_homogenous_bayes(
   condition_geq = rep(2, length(pneumonic_plague)),
   censor_geq = censoring_sizes,
   seed = 42,
-  iter = 600,
+  iter = 600
 )
 ```
 
