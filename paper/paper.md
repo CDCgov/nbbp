@@ -126,7 +126,7 @@ Practically, these infinite sums converge within reasonable tolerances. The pack
 
 The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using traditional branching process theory, derived by @nishiura2012estimating.
 
-## User friendlieness
+## Features
 
 `nbbp` aims to be useful to practitioners by providing:
 
