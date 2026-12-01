@@ -114,7 +114,7 @@ $$
 
 where $c_i$ is the observed size of the $i$-th outbreak, $C_i$ is the censoring or truncation limit, $\mathcal{I}_1$ are the indices of the completely observed (but potentially truncated) outbreaks, $\mathcal{I}_2$ are the censored outbreaks, $\mathcal{I}_3$ are the partially observed outbreaks, $\mathcal{I}_4$ are the explosions, and $\mathcal{E}$ is extinction.
 
-The probabilities $\text{Pr}(c \mid R, k)$ are defined as per @blumberg2013inference.
+The probabilities $\text{Pr}(c \mid R, k)$ are defined as per @blumberg2013inference in terms of an offspring distribution with mean $R$ and variance $R + R^2/k$.
 
 The censored probabilities are:
 
