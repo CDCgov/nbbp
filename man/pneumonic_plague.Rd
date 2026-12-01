@@ -20,23 +20,20 @@ Further, the chain of size 5009 should either be treated as censored (at size 50
 re-coded to Inf.
 }
 \examples{
-\dontrun{
 data(pneumonic_plague)
+table(pneumonic_plague)
 
-# Fit with censoring
-model <- compile_nbbp_homogenous()
+\dontrun{
 fit_nbbp_homogenous_bayes(
   pneumonic_plague,
-  model,
   condition_geq = rep(2, 19),
-  censor_geq = c(rep(NA, 3), 5009, rep(NA, 15))
+  censor_geq = ifelse(pneumonic_plague == 5009, 5009, NA)
 )
 
-# Fit with re-coding
-pneumonic_plague[pneumonic_plague == 5009] <- Inf
+recoded <- pneumonic_plague
+recoded[recoded == 5009] <- Inf
 fit_nbbp_homogenous_bayes(
-  pneumonic_plague,
-  model,
+  recoded,
   condition_geq = rep(2, 19)
 )
 }

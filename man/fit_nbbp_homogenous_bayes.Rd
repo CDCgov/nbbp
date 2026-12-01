@@ -103,3 +103,12 @@ We let r_eff ~ Gamma(shape = shape_r_eff, rate = rate_r_eff), and
 1/sqrt(concentration) ~ HalfNormal(sigma = sigma_inv_sqrt_concentration).
 For more on the priors and their default values see \code{vignette("default_priors")}.
 }
+\examples{
+\dontrun{
+data(borealpox)
+fit <- fit_nbbp_homogenous_bayes(borealpox)
+rstan::check_hmc_diagnostics(fit)
+fit
+}
+
+}

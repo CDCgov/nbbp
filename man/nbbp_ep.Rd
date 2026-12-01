@@ -27,3 +27,7 @@ Probability that a branching process goes extinct.
 Solved numerically unless R < 1.0 (in which case the extinction probability
 is 1).
 }
+\examples{
+nbbp_ep(r = 0.8, k = 0.5)
+
+}

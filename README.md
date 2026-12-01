@@ -1,5 +1,7 @@
 # nbbp
 
+[![R-CMD-check](https://github.com/CDCgov/nbbp/actions/workflows/run-r-check.yaml/badge.svg)](https://github.com/CDCgov/nbbp/actions/workflows/run-r-check.yaml)
+
 ## Overview
 
 `nbbp` is an R package for inferring the effective reproduction number and concentration parameter from outbreak size data.

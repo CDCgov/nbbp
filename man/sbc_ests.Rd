@@ -27,17 +27,15 @@ of a simulated dataset. All 1,000 analyses are included, regardless of convergen
 Generated in R using nbbp.
 }
 \usage{
-data(sbc_quants)
+data(sbc_ests)
 }
 \description{
 Posterior medians and credible intervals for R and k from the simulation-based calibration
 which produced \link[nbbp]{sbc_quants}.
 }
 \examples{
-\dontrun{
-data(sbc_quants)
+data(sbc_ests)
 plot(sbc_ests$r_true, sbc_ests$r_point)
 abline(a = 0, b = 1)
-}
 }
 \keyword{datasets}

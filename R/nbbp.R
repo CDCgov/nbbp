@@ -36,6 +36,11 @@
 #' @param max_size when drawing samples, the pmf for non-infinite chains is truncated to
 #' this size determined. Infinite chains are still possible (and return Inf).
 #'
+#' @examples
+#' dnbbp(1:5, r = 0.5, k = 0.25)
+#' pnbbp(3, r = 0.75, k = 0.5)
+#' rnbbp(10, r = 0.5, k = 0.25)
+#'
 #' @export
 dnbbp <- function(
   x,
@@ -205,6 +210,9 @@ rnbbp <- function(n, r, k, condition_on_extinction = FALSE, max_size = 1e6) {
 #' @return a list, with $prob the extinction prob and
 #' $error a measure of numerical error
 #'
+#' @examples
+#' nbbp_ep(r = 0.8, k = 0.5)
+#'
 #' @export
 nbbp_ep <- function(r, k, tol = .Machine$double.eps) {
   .assert_r_realpos(r)
@@ -235,6 +243,11 @@ nbbp_ep <- function(r, k, tol = .Machine$double.eps) {
 #' @return named vector providing alternative parameterization for
 #' use with stats::rnbinom and related functions.
 #'
+#' @examples
+#' par <- nb_param_convert(size = 0.5, mu = 0.8)
+#' par
+#' nb_param_convert(size = par["size"], prob = par["prob"])
+#'
 #' @export
 nb_param_convert <- function(size = NULL, prob = NULL, mu = NULL) {
   res <- NULL
@@ -261,6 +274,9 @@ nb_param_convert <- function(size = NULL, prob = NULL, mu = NULL) {
 #' @param k concentration parameter
 #' @return named vector providing the (conditioned on there being a finite
 #' chain size, i.e. on extinction) mean and variance of the final size.
+#'
+#' @examples
+#' nbbp_stats(r = 0.5, k = 0.25)
 #'
 #' @export
 nbbp_stats <- function(r, k) {
@@ -290,6 +306,13 @@ nbbp_stats <- function(r, k) {
 #' @param r effective reproduction number, must be > 1
 #' @param k concentration parameter
 #' @return the corresponding subcritical R < 1
+#'
+#' @examples
+#' r_big <- 1.5
+#' r_small <- nbbp_small_r(r = r_big, k = 0.25)
+#' r_small
+#' dnbbp(1:5, r = r_big, k = 0.25, condition_on_extinction = TRUE)
+#' dnbbp(1:5, r = r_small, k = 0.25)
 #'
 #' @export
 nbbp_small_r <- function(r, k) {

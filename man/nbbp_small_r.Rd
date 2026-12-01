@@ -23,3 +23,11 @@ when conditioning on extinction, any supercritical R > 1 can be mapped to
 a subcritical R < 1 (keeping k constant) which produces identical distributions
 on the final chain size.
 }
+\examples{
+r_big <- 1.5
+r_small <- nbbp_small_r(r = r_big, k = 0.25)
+r_small
+dnbbp(1:5, r = r_big, k = 0.25, condition_on_extinction = TRUE)
+dnbbp(1:5, r = r_small, k = 0.25)
+
+}

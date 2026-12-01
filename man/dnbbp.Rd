@@ -58,3 +58,9 @@ Binomial sampling will further reduce the number of observed cases.
 Nishiura et al 2012 (https://doi.org/10.1016/j.jtbi.2011.10.039) discuss the
 R > 1 case when conditioning on extinction.
 }
+\examples{
+dnbbp(1:5, r = 0.5, k = 0.25)
+pnbbp(3, r = 0.75, k = 0.5)
+rnbbp(10, r = 0.5, k = 0.25)
+
+}
