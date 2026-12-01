@@ -1,25 +1,16 @@
 # Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
-  release:
-    types: [published]
-  workflow_dispatch:
 
 name: pkgdown website
 
 jobs:
   build:
     name: pkgdown site build
-
     runs-on: ubuntu-latest
-
-    # Only restrict concurrency for non-PR jobs
-    concurrency:
-      group: pkgdown-${{ github.event_name == 'pull_request' && github.run_id || github.ref }}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -59,8 +50,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    # do not deploy on PRs
-    if: ${{ github.event_name != 'pull_request' }}
+    if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
