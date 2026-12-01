@@ -88,7 +88,7 @@ As such, `nbbp` is designed to provide:
 
 `nbbp` uses [Stan](https://mc-Stan.org/) [@stan2026stan] for Bayesian inference, leveraging its mature codebase and robust inference algorithms.
 By providing standard [`RStan`](https://mc-Stan.org/rstan/articles/rstan.html) [@stan2025rstan] outputs, `nbbp` can be seamlessly integrated into larger Bayesian epidemiological analyses.
-`nbbp`'s design is modular, enabling the addition of new models (e.g., extensions to time-series or geospatial modeling) that leverage the underlying Stan codebase with minimal architecture changes. 
+`nbbp`'s design is modular, enabling the addition of new models (e.g., extensions to time-series or geospatial modeling) that leverage the underlying Stan codebase with minimal architecture changes.
 The package is extensively tested via `testthat`.
 
 ## Support for censoring, partially observed outbreaks, and non-extinction
