@@ -2,9 +2,10 @@
 ^.*\.Rproj\.user$
 ^data-raw$
 \.github
-\.secrets\.baseline
-\.pre-commit-config.yaml
+\.secrets\.baseline$
+\.pre-commit-config.yaml$
 ^paper$
 LICENSE
 ^doc$
 ^Meta$
+^jarl.toml$
