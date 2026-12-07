@@ -136,6 +136,9 @@ Practically, these infinite sums converge within reasonable tolerances. The pack
 
 The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using traditional branching process theory, derived by @nishiura2012estimating.
 
+Samples approximating the posterior distribution are obtained using Stan's Markov chain Monte Carlo sampler with a mean-1 gamma prior on $R$ and a weakly-informative half-normal prior on $1 / \sqrt{k}$.
+This yields two user-settable hyperparameters; the defaults correspond to prior odds of 2:1 that $1/2 \leq R \leq 2$ and $k \leq 1$.
+
 ## Features
 
 `nbbp` aims to be useful to practitioners by providing:
