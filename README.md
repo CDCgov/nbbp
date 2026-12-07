@@ -15,7 +15,7 @@ We do not guarantee compatibility with these, though we have used `rv` to instal
 ### Requirements
 
 - R >= 4.2.
-- A C++ toolchain capable of compiling [rstan](https://mc-stan.org/users/interfaces/rstan) models (e.g., Rtools on Windows, Xcode Command Line Tools on macOS, `build-essential` on Linux). See rstan's [Getting Started guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) for platform-specific setup.
+- A C++ toolchain capable of compiling [rstan](https://mc-stan.org/users/interfaces/rstan). See rstan's [Getting Started guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) for platform-specific setup.
 - GNU make.
 
 The package is developed and tested on Linux; macOS and Windows should work wherever rstan does, but are not tested in CI.
