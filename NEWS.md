@@ -1,3 +1,5 @@
+# nbbp (development version)
+
 - Now requires R >= 4.2 (#85).
 - Updated/added examples (#79).
 - Added this news file (#79).
@@ -13,3 +15,7 @@
 - Better initial point for extinction probability zero-finder (#32).
 - Default prior on R is now Gamma (#22).
 - Default `adapt_delta` increased to 0.9 (#4).
+
+# nbbp 1.0.0
+
+- Port from internal repo.
