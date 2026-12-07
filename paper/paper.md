@@ -62,7 +62,7 @@ When the sample size is small, frequentist confidence intervals can be very wide
 
 Lastly, consider the 19 outbreaks (each containing at least two cases) analyzed by @nishiura2012estimating.
 While 18 of these contained no more than 42 cases, one contained 5009.
-Branching processes for final size data assume that the offspring distribution is constant throughout every outbreak, which can be a good model of epidemic dynamics for during the early phase of outbreaks or for outbreaks of any duration which are small in total case count, but is inappropriate for large outbreaks, as the only mathematical endpoints are:
+Branching processes for final size data assume that the offspring distribution is constant throughout every outbreak, which can be a good model of epidemic dynamics during the early phase of outbreaks or for outbreaks of any duration which are small in total case count, but is inappropriate for large outbreaks, as the only mathematical endpoints are:
 
 1. _extinction_, in which stochastic fade out leads to an outbreak with a finite number of cases, or
 2. _explosion_, in which super-critical growth leads to an outbreak of infinite size.
@@ -136,12 +136,15 @@ Practically, these infinite sums converge within reasonable tolerances. The pack
 
 The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using traditional branching process theory, derived by @nishiura2012estimating.
 
+Samples approximating the posterior distribution are obtained using Stan's Markov chain Monte Carlo sampler with a mean-1 gamma prior on $R$ and a weakly-informative half-normal prior on $1 / \sqrt{k}$.
+This yields two user-settable hyperparameters; the defaults correspond to prior odds of 2:1 that $1/2 \leq R \leq 2$ and $k \leq 1$.
+
 ## Features
 
 `nbbp` aims to be useful to practitioners by providing:
 
 - **Likelihood surface visualization**, aiding in model diagnostics and parameter exploration, and showing clearly the value of Bayesian over frequentist inference for certain datasets.
-- **Package data**: six exemplar datasets of final size outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
+- **Package data**: six exemplar datasets of final outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
 - **Simulation-tested settings**. Performance of Bayesian estimators using the default prior settings have been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE). `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets. `nbbp` provides some MLE methods, with enhanced numerical safeguards. Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
 
