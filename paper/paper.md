@@ -39,7 +39,7 @@ date: 12 Mar 2026
 
 During an infectious disease outbreak, each infected person infects a certain number of other people.
 In a branching process model of an outbreak, the number of onward infections per infector is drawn from some "offspring" distribution, commonly the negative binomial, which is parameterised by the effective reproduction number $R$ and a concentration parameter $k$.
-The "chain" of infections in a branching process model is a mathematical construct that approximates an epidemiological "outbreak," whose precise definition depends on the disease and surveillance system.
+The "chain" of infections in a branching process model is a mathematical construct that approximates an epidemiological outbreak, whose precise definition depends on the disease and surveillance system.
 
 Ideally, investigations of infectious disease outbreaks would yield a complete transmission tree, showing who infected whom.
 In practice, we often only have the final size of each outbreak.
@@ -58,31 +58,32 @@ Methods to infer negative binomial branching process parameters from chain sizes
 
 For example, from 2015 to 2023, 7 cases of Borealpox were identified without evidence of onward, person-to-person transmission [@mooring2025six].
 The lack of chains larger than a single case means the likelihood surface is pathological, converging to probability one as $R \to 0$ and $k \to 0$, making maximum likelihood estimation fraught.
-Further, there are not many observed outbreaks, *i.e.* the sample size is small.
+Further, there are not many observed chains, *i.e.* the sample size is small.
 When the sample size is small, frequentist confidence intervals can be very wide and the variance of the maximum likelihood estimate large.
 
-Lastly, consider the 19 outbreaks (each containing at least two cases) analyzed by @nishiura2012estimating.
+Lastly, consider the 19 chains (each containing at least two cases) analyzed by @nishiura2012estimating.
 While 18 of these contained no more than 42 cases, one contained 5009.
-Branching processes for final size data assume that the offspring distribution is constant throughout every outbreak, which can be a good model of epidemic dynamics for during the early phase of outbreaks or for outbreaks of any duration which are small in total case count, but is inappropriate for large outbreaks, as the only mathematical endpoints are:
+Branching processes for final size data assume that the offspring distribution is constant throughout every outbreak, which can be a good model of epidemic dynamics for during the early phase of outbreaks or for outbreaks of any duration which are small in total case count.
+Branching processes can be inappropriate for large outbreaks, as the only mathematical endpoints of a chain are:
 
-1. *extinction*, in which stochastic fade out leads to an outbreak with a finite number of cases, or
-2. *explosion*, in which super-critical growth leads to an outbreak of infinite size.
+1. *extinction*, in which stochastic fade out leads to a chain with a finite number of cases, or
+2. *explosion*, in which super-critical growth leads to a chain of infinite size.
 
 In reality, no outbreak is truly infinite, and large, finite outbreaks typically signal that $R > 1$ initially but that $R$ fell over the course of the outbreak, for example, because of depletion of susceptibles or a public health intervention.
 Thus, real-world dynamics which lead to exceptionally large outbreaks are likely poorly-approximated by a constant offspring distribution.
 However, the existence of exceptionally large outbreaks is informative about the potential for seeing more in the future and cannot be ignored.
 
-A general-purpose solution should enable the *absence* of explosions to be treated as evidence that $R < 1$, while also allowing exceptionally large outbreaks to be appropriately informative observations.
+A general-purpose solution should enable the *absence* of explosions to be treated as evidence that $R < 1$, while also allowing exceptionally large chains to be appropriately informative observations.
 This requires that one does not condition the likelihood on extinction, which induces a likelihood surface containing both sub- and super-critical maxima [@waxman2019sub].
 Then, one can either:
 
-- treat an exceptionally large outbreak as an explosion, more or less asserting that the outbreak would have been an explosion absent the factors outside the model which suppressed $R$, or
-- (right-)censor the exceptionally large outbreak, in essence allowing the model to determine whether the outbreak would have been an explosion or not.
+- treat an exceptionally large chain as an explosion, more or less asserting that the chain would have been an explosion absent the factors outside the model which suppressed $R$, or
+- (right-)censor the exceptionally large chain, in essence allowing the model to determine whether the chain would have been an explosion or not.
 
 As such, `nbbp` is designed to provide:
 
 1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological likelihood surfaces and small sample sizes, and
-2. flexible handling of exceptionally large outbreaks.
+2. flexible handling of exceptionally large chains.
 
 # Software design
 
@@ -93,20 +94,20 @@ By providing standard [`RStan`](https://mc-Stan.org/rstan/articles/rstan.html) [
 `nbbp`'s design is modular, enabling the addition of new models (e.g., extensions to time-series or geospatial modeling) that leverage the underlying Stan codebase with minimal architecture changes.
 The package is extensively tested via `testthat`.
 
-## Support for censoring, partially observed outbreaks, and non-extinction
+## Support for censoring, partially observed chains, and non-extinction
 
-For inference, `nbbp` accommodates a wide variety of observation processes for finite chain sizes as well as flexible handling for exceptionally large outbreaks.
+For inference, `nbbp` accommodates a wide variety of observation processes for finite chain sizes as well as flexible handling for exceptionally large chains.
 In total, it recognizes four kinds of observed chain sizes as input:
 
 1. **Completely observed and extinct**, optionally of a minimum size.
-   The exact number $c$ of cases in the outbreak is known, and outbreaks of size at least $C$ are observed.
-   If all outbreaks, including single infections, are reported, then $C = 1$.
-   Otherwise, $C$ is the minimum outbreak size required for an outbreak to appear in the dataset.
+   The exact number $c$ of cases in the chain is known, and chains of size at least $C$ are observed.
+   If all chains, including single infections, are reported, then $C = 1$.
+   Otherwise, $C$ is the minimum chain size required for an chain to appear in the dataset.
 1. **Censored**.
    The number of cases is $c \geq C$.
 1. **Partially observed and extinct**.
-   Each case in the outbreak has an independent probability $p$ of being observed, and $c$ cases are observed.
-1. An **explosion**, that is, an outbreak that grew (or would have grown) to infinite size.
+   Each case in the chain has an independent probability $p$ of being observed, and $c$ cases are observed.
+1. An **explosion**, that is, an chain that grew (or would have grown) to infinite size.
 
 Accordingly, `nbbp`'s implementation of the log-likelihood for a given dataset can be written as:
 
@@ -119,7 +120,7 @@ $$
   \end{aligned}
 $$
 
-where $c_i$ is the observed size of the $i$-th outbreak, $C_i$ is the censoring or truncation limit, $\mathcal{I}_1$ are the indices of the completely observed (but potentially truncated) outbreaks, $\mathcal{I}_2$ are the censored outbreaks, $\mathcal{I}_3$ are the partially observed outbreaks, $\mathcal{I}_4$ are the explosions, and $\mathcal{E}$ is extinction.
+where $c_i$ is the observed size of the $i$-th chain, $C_i$ is the censoring or truncation limit, $\mathcal{I}_1$ are the indices of the completely observed (but potentially truncated) chains, $\mathcal{I}_2$ are the censored chains, $\mathcal{I}_3$ are the partially observed chains, $\mathcal{I}_4$ are the explosions, and $\mathcal{E}$ is extinction.
 
 The probabilities $\text{Pr}(c \mid R, k)$ are defined as per @blumberg2013inference in terms of an offspring distribution with mean $R$ and variance $R + R^2/k$.
 
@@ -132,7 +133,7 @@ $$
 In implementing censoring, we discovered numerical instabilities in the probability mass function, which led to the RHS evaluating to less than 0 (but no smaller than about $-10^{-12}$).
 `nbbp` implements a hard safeguard to ensure the RHS is strictly nonnegative, and a soft safeguard to reduce the usage of the hard safeguard.
 
-The probabilities for partially observed outbreaks are defined as per @blumberg2013comparing:
+The probabilities for partially observed chains are defined as per @blumberg2013comparing:
 
 $$
   \text{Pr}(c \mid R, k, p)
@@ -150,7 +151,7 @@ The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using tradition
 `nbbp` aims to be useful to practitioners by providing:
 
 - **Likelihood surface visualization**, aiding in model diagnostics and parameter exploration, and showing clearly the value of Bayesian over frequentist inference for certain datasets.
-- **Package data**: six exemplar datasets of final size outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
+- **Package data**: six exemplar datasets of chain sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
 - **Simulation-tested settings**.
   Performance of Bayesian estimators using the default prior settings have been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE).
