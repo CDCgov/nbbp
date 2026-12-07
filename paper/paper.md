@@ -149,7 +149,7 @@ The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using tradition
 `nbbp` aims to be useful to practitioners by providing:
 
 - **Likelihood surface visualization**, aiding in model diagnostics and parameter exploration, and showing clearly the value of Bayesian over frequentist inference for certain datasets.
-- **Package data**: six exemplar datasets of final size outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
+- **Package data**: six exemplar datasets of final outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
 - **Simulation-tested settings**.
   Performance of Bayesian estimators using the default prior settings have been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE).
