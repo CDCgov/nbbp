@@ -309,3 +309,14 @@ test_that("rnbbp produces what we expect when recycling parameters", {
   })
   expect_equal(sizes_multi, sizes_multi_oneoff)
 })
+
+test_that("log parameter works correctly in dnbbp", {
+  x <- 1:10
+  r <- 1.5
+  k <- 0.75
+
+  pmf <- dnbbp(x, r, k, log = FALSE)
+  log_pmf <- dnbbp(x, r, k, log = TRUE)
+
+  expect_equal(log(pmf), log_pmf, tolerance = 1e-10)
+})
