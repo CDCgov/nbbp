@@ -37,12 +37,13 @@ date: 12 Mar 2026
 
 # Summary
 
-During an infectious disease outbreak, each infected person, or "case," infects a certain number of other people.
+During an infectious disease outbreak, each infected person infects a certain number of other people.
 In a branching process model of an outbreak, the number of onward infections per infector is drawn from some "offspring" distribution, commonly the negative binomial, which is parameterised by the effective reproduction number $R$ and a concentration parameter $k$.
+The "chain" of infections in a branching process model is a mathematical construct that approximates an epidemiological "outbreak," whose precise definition depends on the disease and surveillance system.
 
 Ideally, investigations of infectious disease outbreaks would yield a complete transmission tree, showing who infected whom.
 In practice, we often only have the final size of each outbreak.
-Thus, inferring the parameters of the offspring distribution from final size data is important for calibrating outbreak responses and predicting future case burdens.
+By interpreting these outbreak sizes as chain sizes, branching process theory and simulation can approximate the parameters of the offspring distribution, thus calibrating outbreak responses and predicting future case burdens.
 `nbbp` is an [R](https://www.r-project.org/) [@r2021r] package providing Bayesian inference of negative binomial branching process parameters from such data [@blumberg2013inference; @nishiura2012estimating].
 
 # State of the field
@@ -53,10 +54,10 @@ The Stan-based R package [`estRodis`](https://github.com/mwohlfender/estRodis) [
 
 # Statement of need
 
-Methods to infer negative binomial branching process parameters from final sizes can suffer problems when outbreaks are small, when there are small numbers of outbreaks, and when outbreaks are exceptionally large.
+Methods to infer negative binomial branching process parameters from chain sizes can suffer problems when chains are small, when there are small numbers of chains, and when chains are exceptionally large.
 
 For example, from 2015 to 2023, 7 cases of Borealpox were identified without evidence of onward, person-to-person transmission [@mooring2025six].
-The lack of outbreaks larger than a single case means the likelihood surface is pathological, converging to probability one as $R \to 0$ and $k \to 0$, making maximum likelihood estimation fraught.
+The lack of chains larger than a single case means the likelihood surface is pathological, converging to probability one as $R \to 0$ and $k \to 0$, making maximum likelihood estimation fraught.
 Further, there are not many observed outbreaks, *i.e.* the sample size is small.
 When the sample size is small, frequentist confidence intervals can be very wide and the variance of the maximum likelihood estimate large.
 
