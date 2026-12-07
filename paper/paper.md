@@ -57,23 +57,24 @@ Methods to infer negative binomial branching process parameters from final sizes
 
 For example, from 2015 to 2023, 7 cases of Borealpox were identified without evidence of onward, person-to-person transmission [@mooring2025six].
 The lack of outbreaks larger than a single case means the likelihood surface is pathological, converging to probability one as $R \to 0$ and $k \to 0$, making maximum likelihood estimation fraught.
-Further, there are not many observed outbreaks, _i.e._ the sample size is small.
+Further, there are not many observed outbreaks, *i.e.* the sample size is small.
 When the sample size is small, frequentist confidence intervals can be very wide and the variance of the maximum likelihood estimate large.
 
 Lastly, consider the 19 outbreaks (each containing at least two cases) analyzed by @nishiura2012estimating.
 While 18 of these contained no more than 42 cases, one contained 5009.
 Branching processes for final size data assume that the offspring distribution is constant throughout every outbreak, which can be a good model of epidemic dynamics for during the early phase of outbreaks or for outbreaks of any duration which are small in total case count, but is inappropriate for large outbreaks, as the only mathematical endpoints are:
 
-1. _extinction_, in which stochastic fade out leads to an outbreak with a finite number of cases, or
-2. _explosion_, in which super-critical growth leads to an outbreak of infinite size.
+1. *extinction*, in which stochastic fade out leads to an outbreak with a finite number of cases, or
+2. *explosion*, in which super-critical growth leads to an outbreak of infinite size.
 
 In reality, no outbreak is truly infinite, and large, finite outbreaks typically signal that $R > 1$ initially but that $R$ fell over the course of the outbreak, for example, because of depletion of susceptibles or a public health intervention.
 Thus, real-world dynamics which lead to exceptionally large outbreaks are likely poorly-approximated by a constant offspring distribution.
 However, the existence of exceptionally large outbreaks is informative about the potential for seeing more in the future and cannot be ignored.
 
-A general-purpose solution should enable the _absence_ of explosions to be treated as evidence that $R < 1$, while also allowing exceptionally large outbreaks to be appropriately informative observations.
+A general-purpose solution should enable the *absence* of explosions to be treated as evidence that $R < 1$, while also allowing exceptionally large outbreaks to be appropriately informative observations.
 This requires that one does not condition the likelihood on extinction, which induces a likelihood surface containing both sub- and super-critical maxima [@waxman2019sub].
 Then, one can either:
+
 - treat an exceptionally large outbreak as an explosion, more or less asserting that the outbreak would have been an explosion absent the factors outside the model which suppressed $R$, or
 - (right-)censor the exceptionally large outbreak, in essence allowing the model to determine whether the outbreak would have been an explosion or not.
 
@@ -96,20 +97,25 @@ The package is extensively tested via `testthat`.
 For inference, `nbbp` accommodates a wide variety of observation processes for finite chain sizes as well as flexible handling for exceptionally large outbreaks.
 In total, it recognizes four kinds of observed chain sizes as input:
 
-1. **Completely observed and extinct**, optionally of a minimum size. The exact number $c$ of cases in the outbreak is known, and outbreaks of size at least $C$ are observed. If all outbreaks, including single infections, are reported, then $C = 1$. Otherwise, $C$ is the minimum outbreak size required for an outbreak to appear in the dataset.
-1. **Censored**. The number of cases is $c \geq C$.
-1. **Partially observed and extinct**. Each case in the outbreak has an independent probability $p$ of being observed, and $c$ cases are observed.
+1. **Completely observed and extinct**, optionally of a minimum size.
+   The exact number $c$ of cases in the outbreak is known, and outbreaks of size at least $C$ are observed.
+   If all outbreaks, including single infections, are reported, then $C = 1$.
+   Otherwise, $C$ is the minimum outbreak size required for an outbreak to appear in the dataset.
+1. **Censored**.
+   The number of cases is $c \geq C$.
+1. **Partially observed and extinct**.
+   Each case in the outbreak has an independent probability $p$ of being observed, and $c$ cases are observed.
 1. An **explosion**, that is, an outbreak that grew (or would have grown) to infinite size.
 
 Accordingly, `nbbp`'s implementation of the log-likelihood for a given dataset can be written as:
 
 $$
-\begin{aligned}
-& \sum_{i \in \mathcal{I}_1} \bigg\{ \log\left[\text{Pr}(c_i \mid R, k)\right] - \log\left[\text{Pr}(c_i \geq C_i \mid R, k) \right] \bigg\} \\
-&\quad + \sum_{i \in \mathcal{I}_2} \log\left[\text{Pr}(c_i \geq C_i \mid R, k)\right]\\
-&\quad + \sum_{i \in \mathcal{I}_3} \bigg\{ \log\left[\text{Pr}(c_i \mid R, k, p_i)\right] - \log\left[\text{Pr}(c_i \geq 1 \mid R, k, p_i)\right] \bigg\} \\
-&\quad + \sum_{i \in \mathcal{I}_4} \log\left[1 - \text{Pr}(\mathcal{E} \mid R, k)\right]\\
-\end{aligned}
+  \begin{aligned}
+     & \sum_{i \in \mathcal{I}_1} \bigg\{ \log\left[ \text{Pr}(c_i \mid R, k) \right] - \log\left[ \text{Pr}(c_i \geq C_i \mid R, k) \right] \bigg\}                 \\
+     & \quad + \sum_{i \in \mathcal{I}_2} \log\left[ \text{Pr}(c_i \geq C_i \mid R, k) \right]                                                                       \\
+     & \quad + \sum_{i \in \mathcal{I}_3} \bigg\{ \log\left[ \text{Pr}(c_i \mid R, k, p_i) \right] - \log\left[ \text{Pr}(c_i \geq 1 \mid R, k, p_i) \right] \bigg\} \\
+     & \quad + \sum_{i \in \mathcal{I}_4} \log\left[ 1 - \text{Pr}(\mathcal{E} \mid R, k) \right]                                                                    \\
+  \end{aligned}
 $$
 
 where $c_i$ is the observed size of the $i$-th outbreak, $C_i$ is the censoring or truncation limit, $\mathcal{I}_1$ are the indices of the completely observed (but potentially truncated) outbreaks, $\mathcal{I}_2$ are the censored outbreaks, $\mathcal{I}_3$ are the partially observed outbreaks, $\mathcal{I}_4$ are the explosions, and $\mathcal{E}$ is extinction.
@@ -119,7 +125,7 @@ The probabilities $\text{Pr}(c \mid R, k)$ are defined as per @blumberg2013infer
 The censored probabilities are:
 
 $$
-\text{Pr}(c \geq C \mid R, k) = 1 - \sum_{c=0}^{C-1} \text{Pr}(c \mid R, k)
+  \text{Pr}(c \geq C \mid R, k) = 1 - \sum_{c=0}^{C-1} \text{Pr}(c \mid R, k)
 $$
 
 In implementing censoring, we discovered numerical instabilities in the probability mass function, which led to the RHS evaluating to less than 0 (but no smaller than about $-10^{-12}$).
@@ -128,11 +134,13 @@ In implementing censoring, we discovered numerical instabilities in the probabil
 The probabilities for partially observed outbreaks are defined as per @blumberg2013comparing:
 
 $$
-\text{Pr}(c \mid R, k, p) = \sum_{x=c}^\infty \text{Pr}(c \mid x, p) \text{Pr}(x \mid R, k)
+  \text{Pr}(c \mid R, k, p)
+  = \sum_{x=c}^\infty \text{Pr}(c \mid x, p) \text{Pr}(x \mid R, k)
 $$
 
 where $\text{Pr}(c \mid x, p)$, the probability of observing $c$ cases given the true size $x$, is binomially distributed.
-Practically, these infinite sums converge within reasonable tolerances. The package documentation describes optimizations that achieve small, user-specified tolerances at acceptable computational cost.
+Practically, these infinite sums converge within reasonable tolerances.
+The package documentation describes optimizations that achieve small, user-specified tolerances at acceptable computational cost.
 
 The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using traditional branching process theory, derived by @nishiura2012estimating.
 
@@ -142,8 +150,12 @@ The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using tradition
 
 - **Likelihood surface visualization**, aiding in model diagnostics and parameter exploration, and showing clearly the value of Bayesian over frequentist inference for certain datasets.
 - **Package data**: six exemplar datasets of final size outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
-- **Simulation-tested settings**. Performance of Bayesian estimators using the default prior settings have been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
-- **Maximum likelihood inference** (MLE). `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets. `nbbp` provides some MLE methods, with enhanced numerical safeguards. Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
+- **Simulation-tested settings**.
+  Performance of Bayesian estimators using the default prior settings have been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
+- **Maximum likelihood inference** (MLE).
+  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets.
+  `nbbp` provides some MLE methods, with enhanced numerical safeguards.
+  Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
 
 # Research impact
 
@@ -155,13 +167,7 @@ No AI was used in the preparation of this manuscript.
 
 AI language models, accessed primarily through GitHub Copilot, were used to assist in the development of `nbbp`, including for generating code, debugging, refactoring, and copy-editing.
 Everything written or suggested by AI was reviewed and revised by humans.
-The following models may have been used:
-Anthropic's Claude (Haiku 4.5; Opus 4.1, 4.5, 4.6, and 5.5, including fast mode variants; Sonnet 3.5, 3.7, 4, 4.5, 4.6, including thinking variants),
-Google's Gemini (2.0, 2.5, 3, and 3.1, including flash and pro variants),
-OpenAI's GPT (4, 5, 5.1, 5.2, 5.3, and 5.4, including o, mini, max, codex, and higher-order combination variants),
-OpenAI's o (o1, o3, and o4, including mini variants),
-and
-xAI's Grok (Code Fast 1).
+The following models may have been used: Anthropic's Claude (Haiku 4.5; Opus 4.1, 4.5, 4.6, and 5.5, including fast mode variants; Sonnet 3.5, 3.7, 4, 4.5, 4.6, including thinking variants), Google's Gemini (2.0, 2.5, 3, and 3.1, including flash and pro variants), OpenAI's GPT (4, 5, 5.1, 5.2, 5.3, and 5.4, including o, mini, max, codex, and higher-order combination variants), OpenAI's o (o1, o3, and o4, including mini variants), and xAI's Grok (Code Fast 1).
 
 # Acknowledgements
 
