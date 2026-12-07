@@ -8,16 +8,20 @@
 
 ## Getting started
 
+The instructions below cover manual installation.
+Package managers for R may also streamline this process, such as [`rv`](https://a2-ai.github.io/rv-docs/) or [`uvr`](https://nbafrank.github.io/uvr/).
+We do not guarantee compatibility with these, though we have used `rv` to install `nbbp` in one project.
+
 ### Requirements
 
-- R >= 4.2. CI checks against R 4.2, the current release, and R-devel.
+- R >= 4.2.
 - A C++ toolchain capable of compiling [rstan](https://mc-stan.org/users/interfaces/rstan) models (e.g., Rtools on Windows, Xcode Command Line Tools on macOS, `build-essential` on Linux). See rstan's [Getting Started guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) for platform-specific setup.
 - GNU make.
 
 The package is developed and tested on Linux; macOS and Windows should work wherever rstan does, but are not tested in CI.
 
 Some of the package's dependencies require additional system-level dependencies to work, such as [pandoc](https://pandoc.org/).
-The [Posit Package Manager](https://packagemanager.posit.co/client/#/) is useful for determining what needs to be run to install these on your operating system, e.g. [for rstan](https://packagemanager.posit.co/client/#/repos/cran/packages/overview?search=rstan).
+The [Posit Package Manager](https://packagemanager.posit.co/client/#/) is useful for determining what needs to be run to install these on your operating system.
 
 ### Installation
 
