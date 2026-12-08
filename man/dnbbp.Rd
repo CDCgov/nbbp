@@ -6,7 +6,7 @@
 \alias{rnbbp}
 \title{Final observed outbreak size for negative binomial branching process}
 \usage{
-dnbbp(x, r, k, condition_on_extinction = FALSE)
+dnbbp(x, r, k, condition_on_extinction = FALSE, log = FALSE)
 
 pnbbp(q, r, k)
 
@@ -21,6 +21,8 @@ rnbbp(n, r, k, condition_on_extinction = FALSE, max_size = 1e+06)
 
 \item{condition_on_extinction}{logical, should we condition_on_extinction the process on
 extinction (TRUE) or not (FALSE)}
+
+\item{log}{logical, if TRUE, probabilities are returned on the log scale.}
 
 \item{q}{as \code{x}}
 

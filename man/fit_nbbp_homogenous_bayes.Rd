@@ -107,7 +107,6 @@ For more on the priors and their default values see \code{vignette("default_prio
 \dontrun{
 data(borealpox)
 fit <- fit_nbbp_homogenous_bayes(borealpox)
-rstan::check_hmc_diagnostics(fit)
 fit
 }
 

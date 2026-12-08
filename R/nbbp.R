@@ -35,6 +35,7 @@
 #' extinction (TRUE) or not (FALSE)
 #' @param max_size when drawing samples, the pmf for non-infinite chains is truncated to
 #' this size determined. Infinite chains are still possible (and return Inf).
+#' @param log logical, if TRUE, probabilities are returned on the log scale.
 #'
 #' @examples
 #' dnbbp(1:5, r = 0.5, k = 0.25)
@@ -46,7 +47,8 @@ dnbbp <- function(
   x,
   r,
   k,
-  condition_on_extinction = FALSE
+  condition_on_extinction = FALSE,
+  log = FALSE
 ) {
   stopifnot(all(x >= 1))
 
@@ -56,16 +58,19 @@ dnbbp <- function(
     k = k,
     condition_on_extinction = condition_on_extinction
   )
-  mass <- exp(.dnbbp_subcrit(
+  log_mass <- .dnbbp_subcrit(
     x = x,
     r = r,
     k = k,
     cond_prob = cond_info$cond_probs
-  ))
+  )
   if (!condition_on_extinction) {
-    mass[x == Inf] <- (1.0 - cond_info$exn_probs)[x == Inf]
+    log_mass[x == Inf] <- log1p(-cond_info$exn_probs)[x == Inf]
   }
-  mass
+  if (log) {
+    return(log_mass)
+  }
+  exp(log_mass)
 }
 
 #' Vectorization of extinction and conditioning probabilities for use in dnbbp
