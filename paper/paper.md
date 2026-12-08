@@ -38,7 +38,7 @@ date: 12 Mar 2026
 # Summary
 
 During an infectious disease outbreak, each infected person, or "case," infects a certain number of other people.
-In a branching process model of an outbreak, the number of onward infections per infector is drawn from some "offspring" distribution, commonly the negative binomial, which is parameterised by the effective reproduction number $R$ and a concentration parameter $k$.
+In a branching process model of an outbreak, the number of onward infections per infector is drawn from some "offspring" distribution, commonly the negative binomial, which is parameterized by the effective reproduction number $R$ and a concentration parameter $k$.
 
 Ideally, investigations of infectious disease outbreaks would yield a complete transmission tree, showing who infected whom.
 In practice, we often only have the final size of each outbreak.
@@ -55,25 +55,26 @@ The Stan-based R package [`estRodis`](https://github.com/mwohlfender/estRodis) [
 
 Methods to infer negative binomial branching process parameters from final sizes can suffer problems when outbreaks are small, when there are small numbers of outbreaks, and when outbreaks are exceptionally large.
 
-For example, from 2015 to 2023, 7 cases of Borealpox were identified without evidence of onward, person-to-person transmission [@mooring2025six].
+For example, from 2015 to 2023, 7 cases of borealpox were identified without evidence of onward, person-to-person transmission [@mooring2025six].
 The lack of outbreaks larger than a single case means the likelihood surface is pathological, converging to probability one as $R \to 0$ and $k \to 0$, making maximum likelihood estimation fraught.
-Further, there are not many observed outbreaks, _i.e._ the sample size is small.
+Further, there are not many observed outbreaks, _i.e._, the sample size is small.
 When the sample size is small, frequentist confidence intervals can be very wide and the variance of the maximum likelihood estimate large.
 
 Lastly, consider the 19 outbreaks (each containing at least two cases) analyzed by @nishiura2012estimating.
 While 18 of these contained no more than 42 cases, one contained 5009.
 Branching processes for final size data assume that the offspring distribution is constant throughout every outbreak, which can be a good model of epidemic dynamics during the early phase of outbreaks or for outbreaks of any duration which are small in total case count, but is inappropriate for large outbreaks, as the only mathematical endpoints are:
 
-1. _extinction_, in which stochastic fade out leads to an outbreak with a finite number of cases, or
-2. _explosion_, in which super-critical growth leads to an outbreak of infinite size.
+1. _extinction_, in which stochastic fade-out leads to an outbreak with a finite number of cases, or
+2. _explosion_, in which supercritical growth leads to an outbreak of infinite size.
 
 In reality, no outbreak is truly infinite, and large, finite outbreaks typically signal that $R > 1$ initially but that $R$ fell over the course of the outbreak, for example, because of depletion of susceptibles or a public health intervention.
-Thus, real-world dynamics which lead to exceptionally large outbreaks are likely poorly-approximated by a constant offspring distribution.
+Thus, real-world dynamics which lead to exceptionally large outbreaks are likely poorly approximated by a constant offspring distribution.
 However, the existence of exceptionally large outbreaks is informative about the potential for seeing more in the future and cannot be ignored.
 
 A general-purpose solution should enable the _absence_ of explosions to be treated as evidence that $R < 1$, while also allowing exceptionally large outbreaks to be appropriately informative observations.
-This requires that one does not condition the likelihood on extinction, which induces a likelihood surface containing both sub- and super-critical maxima [@waxman2019sub].
+This requires that one does not condition the likelihood on extinction, which induces a likelihood surface containing both sub- and supercritical maxima [@waxman2019sub].
 Then, one can either:
+
 - treat an exceptionally large outbreak as an explosion, more or less asserting that the outbreak would have been an explosion absent the factors outside the model which suppressed $R$, or
 - (right-)censor the exceptionally large outbreak, in essence allowing the model to determine whether the outbreak would have been an explosion or not.
 
@@ -86,8 +87,8 @@ As such, `nbbp` is designed to provide:
 
 ## Software ecosystem
 
-`nbbp` uses [Stan](https://mc-Stan.org/) [@stan2026stan] for Bayesian inference, leveraging its mature codebase and robust inference algorithms.
-By providing standard [`RStan`](https://mc-Stan.org/rstan/articles/rstan.html) [@stan2025rstan] outputs, `nbbp` can be seamlessly integrated into larger Bayesian epidemiological analyses.
+`nbbp` uses [Stan](https://mc-stan.org/) [@stan2026stan] for Bayesian inference, leveraging its mature codebase and robust inference algorithms.
+By providing standard [`RStan`](https://mc-stan.org/rstan/articles/rstan.html) [@stan2025rstan] outputs, `nbbp` can be seamlessly integrated into larger Bayesian epidemiological analyses.
 `nbbp`'s design is modular, enabling the addition of new models (e.g., extensions to time-series or geospatial modeling) that leverage the underlying Stan codebase with minimal architecture changes.
 The package is extensively tested via `testthat`.
 
@@ -136,7 +137,7 @@ Practically, these infinite sums converge within reasonable tolerances. The pack
 
 The probability $\text{Pr}(\mathcal{E} \mid R, k)$ is calculated using traditional branching process theory, derived by @nishiura2012estimating.
 
-Samples approximating the posterior distribution are obtained using Stan's Markov chain Monte Carlo sampler with a mean-1 gamma prior on $R$ and a weakly-informative half-normal prior on $1 / \sqrt{k}$.
+Samples approximating the posterior distribution are obtained using Stan's Markov chain Monte Carlo sampler with a mean-1 gamma prior on $R$ and a weakly informative half-normal prior on $1 / \sqrt{k}$.
 This yields two user-settable hyperparameters; the defaults correspond to prior odds of 2:1 that $1/2 \leq R \leq 2$ and $k \leq 1$.
 
 ## Features
@@ -144,8 +145,8 @@ This yields two user-settable hyperparameters; the defaults correspond to prior 
 `nbbp` aims to be useful to practitioners by providing:
 
 - **Likelihood surface visualization**, aiding in model diagnostics and parameter exploration, and showing clearly the value of Bayesian over frequentist inference for certain datasets.
-- **Package data**: six exemplar datasets of final outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @nigel2004assessment; @king2004measles; @cauchemez2014middle].
-- **Simulation-tested settings**. Performance of Bayesian estimators using the default prior settings have been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
+- **Package data**: six exemplar datasets of final outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @gay2004assessment; @king2004measles; @cauchemez2014middle].
+- **Simulation-tested settings**. Performance of Bayesian estimators using the default prior settings has been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE). `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets. `nbbp` provides some MLE methods, with enhanced numerical safeguards. Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
 
 # Research impact
