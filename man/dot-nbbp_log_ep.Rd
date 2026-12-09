@@ -8,7 +8,7 @@
 }
 \value{
 a list, with $log_prob the log extinction prob and
-$error the absolute residual at the root
+$error the absolute residual |e - f(e)| at the root, on the probability scale
 }
 \description{
 Arguments as nbbp_ep.

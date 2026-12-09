@@ -16,7 +16,7 @@ higher variance, in the k = Inf limit, becomes a Poisson branching process}
 }
 \value{
 a list, with $prob the extinction prob and
-$error the absolute log-scale residual at the root
+$error the absolute residual |e - f(e)| at the root, on the probability scale
 }
 \description{
 Extinction probability for negative binomial branching process

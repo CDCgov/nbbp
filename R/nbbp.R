@@ -214,7 +214,7 @@ rnbbp <- function(n, r, k, condition_on_extinction = FALSE, max_size = 1e6) {
 #' higher variance, in the k = Inf limit, becomes a Poisson branching process
 #' @param tol absolute tolerance on log(extinction prob), passed to `uniroot()`
 #' @return a list, with $prob the extinction prob and
-#' $error the absolute log-scale residual at the root
+#' $error the absolute residual |e - f(e)| at the root, on the probability scale
 #'
 #' @examples
 #' nbbp_ep(r = 0.8, k = 0.5)
@@ -230,7 +230,7 @@ nbbp_ep <- function(r, k, tol = .Machine$double.eps) {
 #'
 #' Arguments as nbbp_ep.
 #' @return a list, with $log_prob the log extinction prob and
-#' $error the absolute residual at the root
+#' $error the absolute residual |e - f(e)| at the root, on the probability scale
 #'
 #' @keywords internal
 .nbbp_log_ep <- function(r, k, tol = .Machine$double.eps) {
@@ -248,7 +248,7 @@ nbbp_ep <- function(r, k, tol = .Machine$double.eps) {
     return(list(log_prob = 0.0, error = 0.0))
   }
   res <- stats::uniroot(g, c(-r - 1, upper), tol = tol)
-  list(log_prob = res$root, error = abs(res$f.root))
+  list(log_prob = res$root, error = abs(exp(res$root) * expm1(-res$f.root)))
 }
 
 #' Negative binomial parameterization conversion
