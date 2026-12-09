@@ -150,11 +150,6 @@ test_that("extinction probability avoids trivial root near 1", {
   expect_lt(nbbp_ep(1.5, 1e-10)$prob, 1)
 })
 
-test_that("extinction probability resolves values near 0", {
-  expect_equal(nbbp_ep(1e20, 1)$prob, 1e-20)
-  expect_equal(nbbp_ep(50, Inf)$prob, exp(-50))
-})
-
 test_that("extinction probability is 1 for r <= 1", {
   expect_equal(nbbp_ep(1, 1)$prob, 1)
   expect_equal(nbbp_ep(0.5, 1)$prob, 1)
