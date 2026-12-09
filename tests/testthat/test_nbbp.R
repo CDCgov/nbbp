@@ -135,6 +135,38 @@ test_that("extinction probability matches special cases", {
   )
 })
 
+test_that("extinction probability approaches Poisson limit for large k", {
+  for (k in c(1e15, 1e16, 1e17, Inf)) {
+    expect_equal(nbbp_ep(2, k)$prob, 0.20318786997998)
+  }
+})
+
+test_that("extinction probability is precise near 1", {
+  one_minus_ep <- function(r, k) -expm1(.nbbp_log_ep(r, k)$log_prob)
+  expect_gte(one_minus_ep(1.5, 1e-10), 7.60e-11)
+  expect_lte(one_minus_ep(1.5, 1e-10), 7.65e-11)
+  expect_gte(one_minus_ep(1.5, 1e-8), 7.58e-9)
+  expect_lte(one_minus_ep(1.5, 1e-8), 7.63e-9)
+  expect_gte(one_minus_ep(1 + 1e-6, 1e4), 1.988e-6)
+  expect_lte(one_minus_ep(1 + 1e-6, 1e4), 2.001e-6)
+  expect_equal(
+    one_minus_ep(1 + 1e-8, 1),
+    1 - 1 / (1 + 1e-8),
+    tolerance = 1e-6
+  )
+})
+
+test_that("extinction probability is precise near 0", {
+  ep <- nbbp_ep(50, 1e4)$prob
+  expect_gte(ep, 2.18e-22)
+  expect_lte(ep, 2.20e-22)
+})
+
+test_that("extinction probability is 1 for r <= 1", {
+  expect_equal(nbbp_ep(1, 1)$prob, 1)
+  expect_equal(nbbp_ep(0.5, 1)$prob, 1)
+})
+
 
 test_that("symmetry computation works", {
   r_vec <- 1.0 + c(0.1231, 0.54354, 1.21312, 3.35346)
@@ -198,18 +230,18 @@ test_that("internal broadcasting works as expected", {
   coe <- rep(coe_small, 2)
   coe_bad <- c(TRUE, FALSE, TRUE, TRUE, FALSE, TRUE)
 
-  exn_probs <- sapply(seq_along(size), function(i) {
-    sum(nbbp_ep(r[i], k[i])$prob)
+  log_ep <- sapply(seq_along(size), function(i) {
+    .nbbp_log_ep(r[i], k[i])$log_prob
   })
 
   expect_equal(
     .handle_conditioning(size, r, k, condition_on_extinction = FALSE),
-    list(exn_probs = exn_probs, cond_probs = rep(1.0, length(size)))
+    list(log_ep = log_ep, log_cond = rep(0.0, length(size)))
   )
 
   expect_equal(
     .handle_conditioning(size, r, k, condition_on_extinction = coe_small),
-    list(exn_probs = exn_probs, cond_probs = ifelse(coe, exn_probs, 1.0))
+    list(log_ep = log_ep, log_cond = ifelse(coe, log_ep, 0.0))
   )
 
   expect_error(.handle_conditioning(
@@ -230,7 +262,7 @@ test_that("internal broadcasting works as expected", {
 
   expect_equal(
     recyc,
-    list(exn_probs = exn_probs, cond_probs = ifelse(coe_bad, exn_probs, 1.0))
+    list(log_ep = log_ep, log_cond = ifelse(coe_bad, log_ep, 0.0))
   )
 })
 

@@ -62,10 +62,10 @@ dnbbp <- function(
     x = x,
     r = r,
     k = k,
-    cond_prob = cond_info$cond_probs
+    log_cond = cond_info$log_cond
   )
   if (!condition_on_extinction) {
-    log_mass[x == Inf] <- log1p(-cond_info$exn_probs)[x == Inf]
+    log_mass[x == Inf] <- log(-expm1(cond_info$log_ep))[x == Inf]
   }
   if (log) {
     return(log_mass)
@@ -78,13 +78,13 @@ dnbbp <- function(
 #' Accounts for vector recycling when any or x, r, and k are not scalars
 #' while maintaining speed when only x is a vector to keep rnbbp efficient.
 #'
-#' @returns a conditioning probability to pass to .dnbbp_subcrit for each
+#' @returns log extinction probabilities and log conditioning probabilities to pass to .dnbbp_subcrit for each
 #' combination of r, k, and condition_on_extinction
 #'
 #' @keywords internal
 .handle_conditioning <- function(x, r, k, condition_on_extinction) {
   if (length(r) == 1 && length(k) == 1) {
-    exn_probs <- rep(nbbp_ep(r, k)$prob, length(x))
+    log_ep <- rep(.nbbp_log_ep(r, k)$log_prob, length(x))
     if (length(condition_on_extinction) == 1) {
       condition_on_extinction <- rep(condition_on_extinction, length(x))
     }
@@ -94,13 +94,13 @@ dnbbp <- function(
       ) ==
         length(x)
     )
-    cond_probs <- ifelse(condition_on_extinction, exn_probs, 1.0)
+    log_cond <- ifelse(condition_on_extinction, log_ep, 0.0)
   } else {
     helper <- function(x, r, k, condition_on_extinction) {
-      ep <- nbbp_ep(r, k)$prob
+      log_ep <- .nbbp_log_ep(r, k)$log_prob
       return(list(
-        exn_prob = ep,
-        cond_prob = ifelse(condition_on_extinction, ep, 1.0)
+        log_ep = log_ep,
+        log_cond = ifelse(condition_on_extinction, log_ep, 0.0)
       ))
     }
     # Make sure extinction probabilities line up in R style
@@ -111,24 +111,25 @@ dnbbp <- function(
       k = k,
       condition_on_extinction = condition_on_extinction
     )
-    exn_probs <- unlist(raw["exn_prob", ])
-    cond_probs <- unlist(raw["cond_prob", ])
+    log_ep <- unlist(raw["log_ep", ])
+    log_cond <- unlist(raw["log_cond", ])
   }
-  return(list(exn_probs = exn_probs, cond_probs = cond_probs))
+  return(list(log_ep = log_ep, log_cond = log_cond))
 }
 
 
 #' Optionally-conditioned log-scale PMF of the NBBP for completely-observed finite chain sizes
 #'
 #' Arguments as dnbbp except
-#' @param cond_prob the pre-computed conditioning probability to be used in the density;
-#' 1.0 if not conditioning on extinction, otherwise Pr(extinct | r, k).
+#' @param log_cond the pre-computed log conditioning probability to be used in the density;
+#' 0.0 if not conditioning on extinction, otherwise log Pr(extinct | r, k).
 #'
 #' @keywords internal
-.dnbbp_subcrit <- function(x, r, k, cond_prob) {
+.dnbbp_subcrit <- function(x, r, k, log_cond) {
   .assert_r_realpos(r)
   stats::dnbinom(x - 1, mu = r * x, size = k * x, log = TRUE) -
-    log(x * cond_prob)
+    log(x) -
+    log_cond
 }
 
 #' Internal object to be Vectorize()'d to produce pnbbp
@@ -174,7 +175,7 @@ rnbbp <- function(n, r, k, condition_on_extinction = FALSE, max_size = 1e6) {
   )
   n_subcrit <- n
   if (!condition_on_extinction && r >= 1.0) {
-    exn_prob <- nbbp_ep(r, k)$prob
+    exn_prob <- exp(.nbbp_log_ep(r, k)$log_prob)
     n_subcrit <- stats::rbinom(1, n, exn_prob)
   }
 
@@ -205,15 +206,15 @@ rnbbp <- function(n, r, k, condition_on_extinction = FALSE, max_size = 1e6) {
 #' @details
 #' See Nishiura et al 2012 (10.1016/j.jtbi.2011.10.039) equation 4.
 #' Probability that a branching process goes extinct.
-#' Solved numerically unless R < 1.0 (in which case the extinction probability
+#' Solved numerically unless R <= 1.0 (in which case the extinction probability
 #' is 1).
 #'
 #' @param r effective reproduction number
 #' @param k concentration parameter, smaller values mean distributions with
 #' higher variance, in the k = Inf limit, becomes a Poisson branching process
-#' @param tol tolerance passed to numerical solver
+#' @param tol absolute tolerance on log(extinction prob), passed to `uniroot()`
 #' @return a list, with $prob the extinction prob and
-#' $error a measure of numerical error
+#' $error the absolute log-scale residual at the root
 #'
 #' @examples
 #' nbbp_ep(r = 0.8, k = 0.5)
@@ -221,15 +222,33 @@ rnbbp <- function(n, r, k, condition_on_extinction = FALSE, max_size = 1e6) {
 #' @export
 nbbp_ep <- function(r, k, tol = .Machine$double.eps) {
   .assert_r_realpos(r)
-  if (r < 1.0) {
-    return(list(prob = 1.0, error = 0.0))
+  res <- .nbbp_log_ep(r, k, tol)
+  list(prob = exp(res$log_prob), error = res$error)
+}
+
+#' Log extinction probability for negative binomial branching process
+#'
+#' Arguments as nbbp_ep.
+#' @return a list, with $log_prob the log extinction prob and
+#' $error the absolute residual at the root
+#'
+#' @keywords internal
+.nbbp_log_ep <- function(r, k, tol = .Machine$double.eps) {
+  if (r <= 1.0) {
+    return(list(log_prob = 0.0, error = 0.0))
   }
-  fn <- function(e) {
-    (e - (1 / (1 + (r * (1 - e)) / k)^k))^2
+  g <- if (is.infinite(k)) {
+    # Page 12, supplement to Lloyd-Smith et al. (2005); https://doi.org/10.1038/nature04153
+    function(u) u + r * -expm1(u)
+  } else {
+    function(u) u + k * log1p(r * -expm1(u) / k)
   }
-  opts <- stats::optimize(fn, c(0, 1), tol = tol)
-  res <- list(prob = opts$minimum, error = sqrt(opts$objective))
-  return(res)
+  upper <- -.Machine$double.eps^2
+  if (g(upper) <= 0.0) {
+    return(list(log_prob = 0.0, error = 0.0))
+  }
+  res <- stats::uniroot(g, c(-r - 1, upper), tol = tol)
+  list(log_prob = res$root, error = abs(res$f.root))
 }
 
 #' Negative binomial parameterization conversion
@@ -326,6 +345,5 @@ nbbp_small_r <- function(r, k) {
   stopifnot(
     "Provide exactly one R,k value" = one_point
   )
-  ep <- nbbp_ep(r, k)$prob
-  r * ep^(1 + 1 / k)
+  r * exp((1 + 1 / k) * .nbbp_log_ep(r, k)$log_prob)
 }
