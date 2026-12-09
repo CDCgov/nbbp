@@ -1,7 +1,6 @@
 # nbbp (development version)
 
 - Fix numerical instabilities in extinction probabilities (#99).
-- Fix `Sys.setenv()` typo in MLE error message (#88).
 - Package requires `R >= 4.2` (#85).
 - Updated/added examples (#79).
 - Added this news file (#79).
