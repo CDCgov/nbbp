@@ -1,6 +1,6 @@
 # nbbp (development version)
 
-- Fix numerical instabilities in extinction probabilities (#99).
+- Fix numerical instabilities in extinction probabilities (#101).
 - Package requires `R >= 4.2` (#85).
 - Updated/added examples (#79).
 - Added this news file (#79).
