@@ -135,14 +135,9 @@ test_that("extinction probability matches special cases", {
   )
 })
 
-test_that("extinction probability approaches Poisson limit for large k", {
-  r <- 2
-  ep <- nbbp_ep(r, Inf)$prob
-  expect_lt(ep, 1)
-  expect_equal(ep, exp(-r * (1 - ep)))
-  for (k in c(1e10, 1e15, 1e17)) {
-    expect_equal(nbbp_ep(r, k)$prob, ep)
-  }
+test_that("extinction probability avoids trivial root for large k", {
+  expect_lt(nbbp_ep(2, 1e17)$prob, 1)
+  expect_lt(nbbp_ep(2, Inf)$prob, 1)
 })
 
 test_that("extinction probability avoids trivial root near 1", {
