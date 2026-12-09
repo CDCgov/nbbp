@@ -1,0 +1,8 @@
+[format]
+wrap = "sentence"
+
+[lint]
+ignore = ["citation-nonbreaking-space"]
+
+[extensions]
+citations = true
