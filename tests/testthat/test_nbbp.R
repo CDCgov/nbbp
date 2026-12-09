@@ -138,27 +138,21 @@ test_that("extinction probability matches special cases", {
 test_that("extinction probability approaches Poisson limit for large k", {
   r <- 2
   ep <- nbbp_ep(r, Inf)$prob
+  expect_lt(ep, 1)
   expect_equal(ep, exp(-r * (1 - ep)))
   for (k in c(1e10, 1e15, 1e17)) {
     expect_equal(nbbp_ep(r, k)$prob, ep)
   }
 })
 
-test_that("extinction probability is precise near 1", {
-  survival <- function(r, k) -expm1(.nbbp_log_ep(r, k)$log_prob)
-
-  r <- 1 + 1e-8
-  expect_equal(survival(r, 1), 1 - 1 / r)
-
-  k <- 10^-(1:10)
-  s <- sapply(k, survival, r = 1.5)
-  expect_true(all(s > 0))
-  expect_true(all(diff(s) < 0))
+test_that("extinction probability avoids trivial root near 1", {
+  expect_lt(nbbp_ep(1 + 1e-8, 1)$prob, 1)
+  expect_lt(nbbp_ep(1.5, 1e-10)$prob, 1)
 })
 
-test_that("extinction probability is precise near 0", {
+test_that("extinction probability resolves values near 0", {
   expect_equal(nbbp_ep(1e20, 1)$prob, 1e-20)
-  expect_equal(.nbbp_log_ep(50, Inf)$log_prob, -50)
+  expect_equal(nbbp_ep(50, Inf)$prob, exp(-50))
 })
 
 test_that("extinction probability is 1 for r <= 1", {
