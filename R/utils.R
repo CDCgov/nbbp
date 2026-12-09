@@ -120,8 +120,8 @@ table_add_1d <- function(t1, t2, keep_zeros = FALSE) {
     "Confidence intervals are liable to display pathologies or provoke numerical issues."
   )
   override <- paste0(
-    "To override this error and enable maximum likelihood estimation, set the environmental",
-    "variable `ENABLE_NBBP_MLE` to \"yes\": `sys.setenv(\"ENABLE_NBBP_MLE\" = \"yes\")`."
+    "To override this error and enable maximum likelihood estimation, set the environment",
+    " variable `ENABLE_NBBP_MLE` to \"yes\": `Sys.setenv(\"ENABLE_NBBP_MLE\" = \"yes\")`."
   )
 
   if (Sys.getenv("ENABLE_NBBP_MLE") != "yes") {
