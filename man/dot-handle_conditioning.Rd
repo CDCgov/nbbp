@@ -7,7 +7,7 @@
 .handle_conditioning(x, r, k, condition_on_extinction)
 }
 \value{
-a conditioning probability to pass to .dnbbp_subcrit for each
+log extinction probabilities and log conditioning probabilities to pass to .dnbbp_subcrit for each
 combination of r, k, and condition_on_extinction
 }
 \description{

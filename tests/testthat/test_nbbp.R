@@ -135,6 +135,21 @@ test_that("extinction probability matches special cases", {
   )
 })
 
+test_that("extinction probability avoids trivial root for large k", {
+  expect_lt(nbbp_ep(2, 1e17)$prob, 1)
+  expect_lt(nbbp_ep(2, Inf)$prob, 1)
+})
+
+test_that("extinction probability avoids trivial root near 1", {
+  expect_lt(nbbp_ep(1 + 1e-8, 1)$prob, 1)
+  expect_lt(nbbp_ep(1.5, 1e-10)$prob, 1)
+})
+
+test_that("extinction probability is 1 for r <= 1", {
+  expect_equal(nbbp_ep(1, 1)$prob, 1)
+  expect_equal(nbbp_ep(0.5, 1)$prob, 1)
+})
+
 
 test_that("symmetry computation works", {
   r_vec <- 1.0 + c(0.1231, 0.54354, 1.21312, 3.35346)
@@ -198,18 +213,18 @@ test_that("internal broadcasting works as expected", {
   coe <- rep(coe_small, 2)
   coe_bad <- c(TRUE, FALSE, TRUE, TRUE, FALSE, TRUE)
 
-  exn_probs <- sapply(seq_along(size), function(i) {
-    sum(nbbp_ep(r[i], k[i])$prob)
+  log_ep <- sapply(seq_along(size), function(i) {
+    .nbbp_log_ep(r[i], k[i])$log_prob
   })
 
   expect_equal(
     .handle_conditioning(size, r, k, condition_on_extinction = FALSE),
-    list(exn_probs = exn_probs, cond_probs = rep(1.0, length(size)))
+    list(log_ep = log_ep, log_cond = rep(0.0, length(size)))
   )
 
   expect_equal(
     .handle_conditioning(size, r, k, condition_on_extinction = coe_small),
-    list(exn_probs = exn_probs, cond_probs = ifelse(coe, exn_probs, 1.0))
+    list(log_ep = log_ep, log_cond = ifelse(coe, log_ep, 0.0))
   )
 
   expect_error(.handle_conditioning(
@@ -230,7 +245,7 @@ test_that("internal broadcasting works as expected", {
 
   expect_equal(
     recyc,
-    list(exn_probs = exn_probs, cond_probs = ifelse(coe_bad, exn_probs, 1.0))
+    list(log_ep = log_ep, log_cond = ifelse(coe_bad, log_ep, 0.0))
   )
 })
 

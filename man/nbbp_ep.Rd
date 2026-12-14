@@ -12,11 +12,11 @@ nbbp_ep(r, k, tol = .Machine$double.eps)
 \item{k}{concentration parameter, smaller values mean distributions with
 higher variance, in the k = Inf limit, becomes a Poisson branching process}
 
-\item{tol}{tolerance passed to numerical solver}
+\item{tol}{absolute tolerance on log(extinction prob), passed to \code{uniroot()}}
 }
 \value{
 a list, with $prob the extinction prob and
-$error a measure of numerical error
+$error the absolute residual |e - f(e)| at the root, on the probability scale
 }
 \description{
 Extinction probability for negative binomial branching process
@@ -24,7 +24,7 @@ Extinction probability for negative binomial branching process
 \details{
 See Nishiura et al 2012 (10.1016/j.jtbi.2011.10.039) equation 4.
 Probability that a branching process goes extinct.
-Solved numerically unless R < 1.0 (in which case the extinction probability
+Solved numerically unless R <= 1.0 (in which case the extinction probability
 is 1).
 }
 \examples{
