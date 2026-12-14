@@ -84,7 +84,7 @@ Then, one can either:
 
 As such, `nbbp` is designed to provide:
 
-1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological (e.g. boralpox-like) likelihood surfaces and small sample sizes, and
+1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological (e.g., borealpox-like) likelihood surfaces and small sample sizes, and
 2. flexible handling of exceptionally large outbreaks.
 
 # Software design
