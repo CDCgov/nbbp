@@ -9,13 +9,13 @@ tags:
 authors:
   - name: Andrew F. Magee
     orcid: 0000-0002-7403-5455
-    affiliation: "1, 2, 3"
+    affiliation: "1, 2, 3, 4"
   - name: Samuel P. C. Brand
     orcid: 0000-0003-0645-5367
     affiliation: 1
   - name: Sam Abbott
     orcid: 0000-0001-8057-8037
-    affiliation: "1, 4"
+    affiliation: "1, 5"
   - name: Scott W. Olesen
     orcid: 0000-0001-5400-4945
     affiliation: 1
@@ -27,8 +27,10 @@ affiliations:
     index: 2
   - name: Science for Life (SciLifeLab), Umeå University, Sweden
     index: 3
-  - name: Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene and Tropical Medicine
+  - name: Laboratory for Molecular Infection Medicine Sweden (MIMS), Umeå University, Sweden
     index: 4
+  - name: Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene and Tropical Medicine
+    index: 5
 bibliography: paper.bib
 date: 12 Mar 2026
 ---
