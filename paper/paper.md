@@ -160,7 +160,7 @@ This yields two user-settable hyperparameters; the defaults correspond to prior 
 - **Simulation-tested settings**.
   Performance of Bayesian estimators using the default prior settings has been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE).
-  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets (e.g. borealpox).
+  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets (e.g., borealpox).
   `nbbp` provides some MLE methods, with enhanced numerical safeguards.
   Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
 
