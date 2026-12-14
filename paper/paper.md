@@ -82,7 +82,7 @@ Then, one can either:
 
 As such, `nbbp` is designed to provide:
 
-1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological likelihood surfaces and small sample sizes, and
+1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological (e.g. boralpox-like) likelihood surfaces and small sample sizes, and
 2. flexible handling of exceptionally large outbreaks.
 
 # Software design
@@ -158,7 +158,7 @@ This yields two user-settable hyperparameters; the defaults correspond to prior 
 - **Simulation-tested settings**.
   Performance of Bayesian estimators using the default prior settings has been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE).
-  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets.
+  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets (e.g. borealpox).
   `nbbp` provides some MLE methods, with enhanced numerical safeguards.
   Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
 
