@@ -9,13 +9,13 @@ tags:
 authors:
   - name: Andrew F. Magee
     orcid: 0000-0002-7403-5455
-    affiliation: "1, 2, 3"
+    affiliation: "1, 2, 3, 4"
   - name: Samuel P. C. Brand
     orcid: 0000-0003-0645-5367
     affiliation: 1
   - name: Sam Abbott
     orcid: 0000-0001-8057-8037
-    affiliation: "1, 4"
+    affiliation: "1, 5"
   - name: Scott W. Olesen
     orcid: 0000-0001-5400-4945
     affiliation: 1
@@ -27,8 +27,10 @@ affiliations:
     index: 2
   - name: Science for Life (SciLifeLab), Umeå University, Sweden
     index: 3
-  - name: Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene and Tropical Medicine
+  - name: Laboratory for Molecular Infection Medicine Sweden (MIMS), Umeå University, Sweden
     index: 4
+  - name: Centre for Mathematical Modelling of Infectious Diseases, London School of Hygiene and Tropical Medicine
+    index: 5
 bibliography: paper.bib
 date: 12 Mar 2026
 ---
@@ -82,7 +84,7 @@ Then, one can either:
 
 As such, `nbbp` is designed to provide:
 
-1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological likelihood surfaces and small sample sizes, and
+1. rigorous Bayesian inference of final size data, which should be more robust in the face of pathological (e.g., borealpox-like) likelihood surfaces and small sample sizes, and
 2. flexible handling of exceptionally large outbreaks.
 
 # Software design
@@ -153,12 +155,12 @@ This yields two user-settable hyperparameters; the defaults correspond to prior 
 
 `nbbp` aims to be useful to practitioners by providing:
 
-- **Likelihood surface visualization**, aiding in model diagnostics and parameter exploration, and showing clearly the value of Bayesian over frequentist inference for certain datasets.
-- **Package data**: six exemplar datasets of final outbreak sizes, covering a range of data and parameter regimes [@blumberg2014detecting; @gay2004assessment; @king2004measles; @cauchemez2014middle].
+- **Likelihood surface visualization**. This aids in model diagnostics and parameter exploration, clearly showing the value of Bayesian over frequentist inference for certain datasets.
+- **Package data**. Six exemplar datasets of final outbreak sizes are included, covering a range of data and parameter regimes [@blumberg2014detecting; @gay2004assessment; @king2004measles; @cauchemez2014middle].
 - **Simulation-tested settings**.
   Performance of Bayesian estimators using the default prior settings has been tested in simulation, including a grid-based simulation study and a test of the calibration of posterior credible intervals, helping users understand expected performance over a range of parameter space.
 - **Maximum likelihood inference** (MLE).
-  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets.
+  `nbbp` was designed in part because of MLE's sensitivity to pathologies common to the likelihood surfaces of these types of datasets (e.g., borealpox).
   `nbbp` provides some MLE methods, with enhanced numerical safeguards.
   Nevertheless, MLE results should be used only for data exploration and for comparison to Bayesian results.
 
