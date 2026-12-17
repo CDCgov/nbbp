@@ -42,30 +42,21 @@ If building the vignettes, after loading the package in R (`library("nbbp")`), t
 ## Releasing a new version
 
 1. Open a release branch.
-   On the release branch, run `usethis::use_version()`.
-   Do not commit.
-
-1. Do checks:
-   - Check that the version in `DESCRIPTION` matches the first heading in `NEWS.md` (and that there is only one heading for that version).
-   - `pre-commit run --all-files`
-
-1. Commit with message `chore(release): prepare vX.Y.Z`.
-
-1. Wait for CI on the release commit to pass.
-   Land it on main.
-
-1. Copy the release commit's full SHA and the relevant section of `NEWS.md` into a temporary (untracked) Markdown file.
-
-1. Create the draft release with:
-
-   ```
-   gh release create vX.Y.Z --draft --target RELEASE_COMMIT_SHA --title "nbbp X.Y.Z" --notes-file /PATH/TO/TEMPORARY.md
-   ```
-
-1. Review the draft release.
-   Check that its tag points to the release commit.
-
+1. Update the version in `DESCRIPTION`.
+   Check that the first heading in `NEWS.md` matches the new version.
+1. Run normal pre-commit and CI checks.
+1. Commit to main with message `release: vX.Y.Z`.
+   Take note of the commit SHA.
+1. Create the draft release (see below).
+1. Add the latest `NEWS.md` section to the release description.
+   Check that the tag target is the right commit.
 1. Approve the release.
+
+To make a draft release from the command line:
+
+```sh
+gh release create vX.Y.Z --draft --target RELEASE_COMMIT_SHA --title "nbbp X.Y.Z"
+```
 
 ## Project Admins
 
