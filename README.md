@@ -15,7 +15,8 @@ We do not guarantee compatibility with these, though we have used `rv` to instal
 ### Requirements
 
 - R >= 4.2.
-- A C++ toolchain capable of compiling [rstan](https://mc-stan.org/users/interfaces/rstan). See rstan's [Getting Started guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) for platform-specific setup.
+- A C++ toolchain capable of compiling [rstan](https://mc-stan.org/users/interfaces/rstan).
+  See rstan's [Getting Started guide](https://github.com/stan-dev/rstan/wiki/RStan-Getting-Started) for platform-specific setup.
 - GNU make.
 
 The package is developed and tested on Linux; macOS and Windows should work wherever rstan does, but are not tested in CI.
@@ -37,6 +38,34 @@ If building the vignettes, after loading the package in R (`library("nbbp")`), t
 - `vignette("nbbp")`: introduction to the package and inference when all outbreaks are completely observed and extinct
 - `vignette("advanced_data")`: how to handle censored observations and very large (or non-extinct) outbreaks
 - `vignette("default_priors")`: plots of default priors and prior predictive distributions
+
+## Releasing a new version
+
+1. Open a release branch.
+   On the release branch, run `usethis::use_version()`.
+   Do not commit.
+
+1. Do checks:
+   - Check that the version in `DESCRIPTION` matches the first heading in `NEWS.md` (and that there is only one heading for that version).
+   - `pre-commit run --all-files`
+
+1. Commit with message `chore(release): prepare vX.Y.Z`.
+
+1. Wait for CI on the release commit to pass.
+   Land it on main.
+
+1. Copy the release commit's full SHA and the relevant section of `NEWS.md` into a temporary (untracked) Markdown file.
+
+1. Create the draft release with:
+
+   ```
+   gh release create vX.Y.Z --draft --target RELEASE_COMMIT_SHA --title "nbbp X.Y.Z" --notes-file /PATH/TO/TEMPORARY.md
+   ```
+
+1. Review the draft release.
+   Check that its tag points to the release commit.
+
+1. Approve the release.
 
 ## Project Admins
 
