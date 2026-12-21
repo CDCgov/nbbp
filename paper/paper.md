@@ -21,7 +21,7 @@ authors:
     affiliation: 1
     corresponding: true
 affiliations:
-  - name: Center for Forecasting and Outbreak Analytics, Centers for Disease Control and Prevention, United States[^1]
+  - name: Center for Forecasting and Outbreak Analytics, Centers for Disease Control and Prevention, United States
     index: 1
   - name: IceLab and Department of Molecular Biology, Umeå University, Sweden
     index: 2
@@ -34,10 +34,6 @@ affiliations:
 bibliography: paper.bib
 date: 12 Mar 2026
 ---
-
-<!-- panache-ignore-start -->
-[^1]: The findings and conclusions in this report are those of the authors and do not necessarily represent the official position of the Centers for Disease Control and Prevention.
-<!-- panache-ignore-end -->
 
 # Summary
 
@@ -177,6 +173,8 @@ Everything written or suggested by AI was reviewed and revised by humans.
 The following models may have been used: Anthropic's Claude (Haiku 4.5; Opus 4.1, 4.5, 4.6, and 5.5, including fast mode variants; Sonnet 3.5, 3.7, 4, 4.5, 4.6, including thinking variants), Google's Gemini (2.0, 2.5, 3, and 3.1, including flash and pro variants), OpenAI's GPT (4, 5, 5.1, 5.2, 5.3, and 5.4, including o, mini, max, codex, and higher-order combination variants), OpenAI's o (o1, o3, and o4, including mini variants), and xAI's Grok (Code Fast 1).
 
 # Acknowledgements
+
+The findings and conclusions in this report are those of the authors and do not necessarily represent the official position of the Centers for Disease Control and Prevention.
 
 We thank Seth Blumberg, Catherine Herzog, and George Vega-Yon for helpful comments.
 
